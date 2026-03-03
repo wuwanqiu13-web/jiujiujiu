@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>啾啾啾~ 的个人主页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 图标 -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+  <!-- Swiper 轮播 -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+      position: relative;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+      opacity: 0.25;
+      z-index: -1;
+    }
+    .backdrop-blur-nav {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c4b5fd;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+  <!-- 顶部导航栏 -->
+  <header
+    class="fixed top-0 inset-x-0 z-30 bg-white/60 border-b border-slate-200/70 backdrop-blur-nav"
+  >
+    <div class="max-w-5xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center space-x-2">
+        <div
+          class="h-9 w-9 rounded-full bg-gradient-to-tr from-indigo-500 to-pink-400 flex items-center justify-center text-white font-bold shadow-md"
+        >
+          啾
+        </div>
+        <span class="font-semibold tracking-wide text-slate-900">
+          啾啾啾~ 的个人主页
+        </span>
+      </div>
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#home" class="text-slate-700 hover:text-indigo-600">首页</a>
+        <a href="#about" class="text-slate-700 hover:text-indigo-600">关于</a>
+        <a href="#portfolio" class="text-slate-700 hover:text-indigo-600">作品集</a>
+        <a href="#ai-assistant" class="text-slate-700 hover:text-indigo-600">AI 助手</a>
+        <a href="#contact" class="text-slate-700 hover:text-indigo-600">联系</a>
+      </nav>
+      <div class="md:hidden">
+        <select
+          class="border border-slate-300 rounded-lg text-sm px-2 py-1 bg-white/80"
+          onchange="if (this.value) document.querySelector(this.value).scrollIntoView({behavior:'smooth'})"
+        >
+          <option value="#home">导航</option>
+          <option value="#home">首页</option>
+          <option value="#about">关于</option>
+          <option value="#portfolio">作品集</option>
+          <option value="#ai-assistant">AI 助手</option>
+          <option value="#contact">联系</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-5xl mx-auto px-4 space-y-16">
+      <!-- 首页 -->
+      <section id="home" class="grid md:grid-cols-[2fr,1.4fr] gap-10 items-center">
+        <div class="space-y-5">
+          <span
+            class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold"
+            >欢迎来到我的个人空间</span
+          >
+          <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+            你好，我是<span class="text-indigo-600"> 啾啾啾~</span>，
+            <br class="hidden md:block" />
+            一名热爱创造的开发者 / 设计师。
+          </h1>
+          <p class="text-slate-600 leading-relaxed">
+            这里是我的个人主页，你可以了解我的背景、作品，浏览照片集，并与我的
+            AI 助手对话。
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="#portfolio"
+              class="inline-flex items-center px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-semibold shadow hover:bg-indigo-500"
+              >查看作品集</a
+            >
+            <a
+              href="#ai-assistant"
+              class="inline-flex items-center px-4 py-2 rounded-full bg-white text-indigo-600 text-sm font-semibold border border-indigo-100 hover:border-indigo-300"
+              >和 AI 助手聊聊</a
+            >
+          </div>
+          <div class="pt-2 space-y-1">
+            <div class="text-xs uppercase tracking-wide text-slate-500">
+              关注我
+            </div>
+            <div class="flex space-x-4 text-lg text-slate-500">
+              <a href="https://github.com/yourname" target="_blank" class="hover:text-slate-800"><i class="fab fa-github"></i></a>
+              <a href="https://twitter.com/yourname" target="_blank" class="hover:text-sky-500"><i class="fab fa-x-twitter"></i></a>
+              <a href="https://www.linkedin.com/in/yourname" target="_blank" class="hover:text-sky-700"><i class="fab fa-linkedin"></i></a>
+              <a href="mailto:7.4081112@qq.com" class="hover:text-rose-500"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 flex flex-col items-center text-center space-y-4"
+        >
+          <div
+            class="relative h-32 w-32 rounded-full overflow-hidden ring-4 ring-indigo-100 shadow"
+          >
+            <img
+              src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=300"
+              alt="avatar"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div>
+            <div class="text-lg font-semibold text-slate-900">啾啾啾~</div>
+            <div class="text-sm text-slate-500">
+              前端开发 · UI 设计 · 技术爱好者
+            </div>
+          </div>
+          <div class="text-xs text-slate-500 leading-relaxed">
+            “写代码是把想象变成现实的一种方式。”
+          </div>
+        </div>
+      </section>
+
+      <!-- 关于我 -->
+      <section
+        id="about"
+        class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 md:p-8"
+      >
+        <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-4">
+          关于我
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-3">
+          这里写一段简短的自我介绍：你的背景、擅长领域、目前在做的事情以及你的兴趣爱好等。
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          这个页面会持续更新，如果你对我感兴趣，欢迎通过下面的联系方式与我取得联系。
+        </p>
+      </section>
+
+      <!-- 作品集 + 照片集 -->
+      <section class="space-y-8" id="portfolio">
+        <div
+          class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 md:p-8"
+        >
+          <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-4">
+            作品集
+          </h2>
+          <div class="grid md:grid-cols-3 gap-4">
+            <article class="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
+              <h3 class="font-semibold text-slate-900 mb-1 text-sm">项目 A</h3>
+              <p class="text-xs text-slate-600 mb-2">
+                一个简单的项目描述，用来展示你的技术栈和设计思路。
+              </p>
+              <a href="#" class="text-xs text-indigo-600 font-medium hover:underline">查看详情</a>
+            </article>
+            <article class="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
+              <h3 class="font-semibold text-slate-900 mb-1 text-sm">项目 B</h3>
+              <p class="text-xs text-slate-600 mb-2">
+                可链接到 GitHub、在线 Demo 或产品页面。
+              </p>
+              <a href="#" class="text-xs text-indigo-600 font-medium hover:underline">查看详情</a>
+            </article>
+            <article class="rounded-2xl border border-slate-100 bg-slate-50/60 p-4">
+              <h3 class="font-semibold text-slate-900 mb-1 text-sm">项目 C</h3>
+              <p class="text-xs text-slate-600 mb-2">
+                你也可以将这里替换为文章、摄影作品或其他创作。
+              </p>
+              <a href="#" class="text-xs text-indigo-600 font-medium hover:underline">查看详情</a>
+            </article>
+          </div>
+        </div>
+
+        <div
+          class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 md:p-8"
+        >
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl md:text-2xl font-semibold text-slate-900">
+              照片集
+            </h2>
+            <span class="text-xs text-slate-500">向左右滑动查看更多</span>
+          </div>
+
+          <div class="swiper rounded-3xl overflow-hidden">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img
+                  src="https://images.pexels.com/photos/3408353/pexels-photo-3408353.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  class="w-full h-64 md:h-80 object-cover"
+                  alt="photo1"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="https://images.pexels.com/photos/2104152/pexels-photo-2104152.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  class="w-full h-64 md:h-80 object-cover"
+                  alt="photo2"
+                />
+              </div>
+              <div class="swiper-slide">
+                <img
+                  src="https://images.pexels.com/photos/3109850/pexels-photo-3109850.jpeg?auto=compress&cs=tinysrgb&w=800"
+                  class="w-full h-64 md:h-80 object-cover"
+                  alt="photo3"
+                />
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev text-slate-700 after:!text-xl"></div>
+            <div class="swiper-button-next text-slate-700 after:!text-xl"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI 助手 -->
+      <section
+        id="ai-assistant"
+        class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 md:p-8"
+      >
+        <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-2">
+          AI 助手
+        </h2>
+        <p class="text-sm text-slate-600 mb-4">
+          你可以在这里和 AI 对话，询问关于我、我的作品或者任何你感兴趣的话题。
+        </p>
+
+        <div
+          id="chat-window"
+          class="h-72 md:h-80 border border-slate-200 rounded-2xl p-3 md:p-4 overflow-y-auto bg-slate-50/70 text-sm space-y-3"
+        >
+          <div class="flex justify-start">
+            <div
+              class="max-w-[80%] rounded-2xl rounded-bl-md bg-white shadow-sm px-3 py-2 text-slate-800"
+            >
+              嗨～我是你的 AI 助手，欢迎来聊天。先跟我打个招呼吧 🙂
+            </div>
+          </div>
+        </div>
+
+        <form
+          id="chat-form"
+          class="mt-4 flex flex-col md:flex-row gap-3 md:gap-2 items-stretch"
+        >
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="输入你的问题或想聊的话题..."
+            class="flex-1 rounded-2xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/80"
+            required
+          />
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center rounded-2xl bg-indigo-600 text-white text-sm font-semibold px-4 py-2 shadow hover:bg-indigo-500 disabled:bg-slate-400 disabled:cursor-not-allowed"
+          >
+            发送
+          </button>
+        </form>
+
+        <p class="mt-2 text-[11px] text-slate-400 leading-relaxed">
+          提示：当前示例会直接在前端调用 DeepSeek API，正式上线前建议改为后端调用以保护 API Key。
+        </p>
+      </section>
+
+      <!-- 联系方式 -->
+      <section
+        id="contact"
+        class="bg-white/90 rounded-3xl shadow-lg border border-slate-100 p-6 md:p-8"
+      >
+        <h2 class="text-xl md:text-2xl font-semibold text-slate-900 mb-4">
+          联系我
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6 text-sm text-slate-600">
+          <div class="space-y-2">
+            <p>如果你对我感兴趣，欢迎通过以下方式联系我：</p>
+            <p>
+              邮箱：
+              <a
+                href="mailto:7.4081112@qq.com"
+                class="text-indigo-600 hover:underline"
+                >7.4081112@qq.com</a
+              >
+            </p>
+            <p>
+              GitHub：
+              <a
+                href="https://github.com/yourname"
+                class="text-indigo-600 hover:underline"
+                target="_blank"
+                >github.com/yourname</a
+              >
+            </p>
+          </div>
+
+          <form class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-500 mb-1">
+                你的名字
+              </label>
+              <input
+                type="text"
+                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/80"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 mb-1">
+                邮箱
+              </label>
+              <input
+                type="email"
+                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/80"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 mb-1">
+                留言
+              </label>
+              <textarea
+                rows="3"
+                class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/80 resize-none"
+              ></textarea>
+            </div>
+            <button
+              type="button"
+              onclick="alert('这里可以改成真正的提交逻辑。')"
+              class="inline-flex items-center justify-center rounded-2xl bg-slate-900 text-white text-sm font-semibold px-4 py-2 shadow hover:bg-slate-800"
+            >
+              模拟发送
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/70 py-6 text-center text-xs text-slate-500">
+    © <span id="year"></span> 啾啾啾~. All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const swiper = new Swiper(".swiper", {
+      loop: true,
+      spaceBetween: 16,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+
+    const chatWindow = document.getElementById("chat-window");
+    const chatForm = document.getElementById("chat-form");
+    const chatInput = document.getElementById("chat-input");
+
+    function appendMessage(role, text) {
+      const bubble = document.createElement("div");
+      bubble.classList.add("flex", role === "user" ? "justify-end" : "justify-start");
+
+      const inner = document.createElement("div");
+      inner.classList.add(
+        "max-w-[80%]",
+        "px-3",
+        "py-2",
+        "rounded-2xl",
+        "text-sm",
+        "leading-relaxed"
+      );
+
+      if (role === "user") {
+        inner.classList.add("bg-indigo-600", "text-white", "rounded-br-md");
+      } else {
+        inner.classList.add("bg-white", "text-slate-800", "rounded-bl-md", "shadow-sm");
+      }
+
+      inner.textContent = text;
+      bubble.appendChild(inner);
+      chatWindow.appendChild(bubble);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    // === 这里是调用 DeepSeek API 的函数 ===
+    async function sendToBackend(message) {
+      const API_URL = "https://api.deepseek.com/chat/completions";
+
+      // ⚠️ 在本地测试时，把这一行替换成你自己的 API Key
+      const API_KEY = "sk-fa81eb8ce5844af5ab2280ab1254e29d";
+
+      if (!API_KEY || API_KEY === "YOUR_DEEPSEEK_API_KEY") {
+        return "请先在 index.html 里把 YOUR_DEEPSEEK_API_KEY 替换成你自己的 DeepSeek API Key。";
+      }
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: "deepseek-chat",
+            messages: [
+              { role: "system", content: "You are a helpful assistant" },
+              { role: "user", content: message },
+            ],
+            stream: false,
+          }),
+        });
+
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error("HTTP " + res.status + ": " + errText);
+        }
+
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content;
+        if (!reply) {
+          return "调用成功，但没有拿到有效的回复内容。原始返回：" + JSON.stringify(data);
+        }
+        return reply;
+      } catch (err) {
+        console.error("DeepSeek API error:", err);
+        return "请求 DeepSeek API 时出错：" + err.message;
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage("user", text);
+      chatInput.value = "";
+      chatInput.focus();
+
+      const submitBtn = chatForm.querySelector("button[type='submit']");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "思考中...";
+
+      const reply = await sendToBackend(text);
+      appendMessage("assistant", reply);
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = "发送";
+    });
+  </script>
+</body>
+</html>
